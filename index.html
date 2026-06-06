@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>哪吒 — 东方神话英雄</title>
+    <style>
+        :root {
+            --gold: #d4a574;
+            --red: #c0392b;
+            --fire: #e74c3c;
+            --dark: #1a1a2e;
+            --card: #16213e;
+            --text: #e0e0e0;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+            background: var(--dark);
+            color: var(--text);
+            line-height: 1.8;
+            overflow-x: hidden;
+        }
+
+        /* ===== HERO ===== */
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: radial-gradient(ellipse at center, #2d1b1b 0%, var(--dark) 70%);
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400"><circle cx="200" cy="200" r="150" fill="none" stroke="rgba(231,76,60,0.08)" stroke-width="2"/><circle cx="200" cy="200" r="100" fill="none" stroke="rgba(231,76,60,0.12)" stroke-width="1.5"/><circle cx="200" cy="200" r="50" fill="none" stroke="rgba(231,76,60,0.15)" stroke-width="1"/></svg>') center/400px repeat;
+            animation: rotateBg 60s linear infinite;
+        }
+
+        @keyframes rotateBg { to { transform: rotate(360deg); } }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            padding: 20px;
+        }
+
+        .hero h1 {
+            font-size: clamp(4rem, 10vw, 8rem);
+            font-weight: 900;
+            background: linear-gradient(180deg, #e74c3c 20%, #f39c12 50%, #e74c3c 80%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            filter: drop-shadow(0 0 30px rgba(231,76,60,0.5));
+            letter-spacing: 0.1em;
+        }
+
+        .hero .title {
+            font-size: 1.4rem;
+            color: var(--gold);
+            margin-top: 10px;
+            letter-spacing: 0.3em;
+            font-weight: 300;
+        }
+
+        .hero .subtitle {
+            font-size: 1.1rem;
+            color: rgba(255,255,255,0.5);
+            margin-top: 15px;
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s infinite;
+            color: var(--gold);
+            font-size: 2rem;
+            cursor: pointer;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(-15px); }
+        }
+
+        /* ===== FIRE PARTICLES ===== */
+        .particles {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .particle {
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--fire);
+            animation: floatUp linear infinite;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(100vh) scale(0); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-10vh) scale(1.5); opacity: 0; }
+        }
+
+        /* ===== SECTIONS ===== */
+        .section {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 80px 20px;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            text-align: center;
+            color: var(--gold);
+            margin-bottom: 50px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: "";
+            display: block;
+            width: 60px;
+            height: 3px;
+            background: var(--red);
+            margin: 15px auto 0;
+            border-radius: 2px;
+        }
+
+        /* ===== INTRO ===== */
+        .intro-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        @media (max-width: 768px) {
+            .intro-grid { grid-template-columns: 1fr; }
+        }
+
+        .intro-text p {
+            margin-bottom: 20px;
+            font-size: 1.05rem;
+            text-indent: 2em;
+        }
+
+        .intro-visual {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .nezha-symbol {
+            width: 280px;
+            height: 280px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 40% 35%, #e74c3c, #8b1a1a);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 8rem;
+            box-shadow: 0 0 60px rgba(231,76,60,0.3), 0 0 120px rgba(231,76,60,0.1);
+        }
+
+        /* ===== CARDS ===== */
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background: var(--card);
+            border-radius: 16px;
+            padding: 35px 25px;
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: default;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+            border-color: var(--gold);
+        }
+
+        .card .icon {
+            font-size: 3.5rem;
+            margin-bottom: 15px;
+        }
+
+        .card h3 {
+            color: var(--gold);
+            font-size: 1.3rem;
+            margin-bottom: 12px;
+        }
+
+        .card p { font-size: 0.95rem; opacity: 0.85; }
+
+        /* ===== WEAPONS ===== */
+        .weapon-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 30px;
+        }
+
+        .weapon-item {
+            background: var(--card);
+            border-radius: 16px;
+            padding: 30px 20px;
+            text-align: center;
+            border-left: 4px solid var(--red);
+            transition: transform 0.3s;
+        }
+
+        .weapon-item:hover { transform: scale(1.05); }
+        .weapon-item .weapon-icon { font-size: 4rem; margin-bottom: 10px; }
+        .weapon-item h3 { color: var(--gold); margin-bottom: 10px; }
+        .weapon-item p { font-size: 0.9rem; opacity: 0.8; }
+
+        /* ===== STORY ===== */
+        .timeline {
+            position: relative;
+            padding-left: 40px;
+        }
+
+        .timeline::before {
+            content: "";
+            position: absolute;
+            left: 18px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(to bottom, var(--red), var(--gold), var(--red));
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 40px;
+            padding-left: 25px;
+        }
+
+        .timeline-item::before {
+            content: "";
+            position: absolute;
+            left: -28px;
+            top: 6px;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: var(--red);
+            border: 2px solid var(--gold);
+        }
+
+        .timeline-item h3 {
+            color: var(--gold);
+            font-size: 1.2rem;
+            margin-bottom: 8px;
+        }
+
+        .timeline-item p { font-size: 0.95rem; opacity: 0.85; }
+
+        /* ===== QUOTE ===== */
+        .quote-block {
+            text-align: center;
+            padding: 60px 20px;
+            font-size: 1.6rem;
+            font-style: italic;
+            color: var(--gold);
+            position: relative;
+        }
+
+        .quote-block::before {
+            content: """;
+            font-size: 8rem;
+            position: absolute;
+            top: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: rgba(231,76,60,0.2);
+            line-height: 1;
+        }
+
+        .quote-block .author {
+            font-size: 1rem;
+            color: rgba(255,255,255,0.5);
+            font-style: normal;
+            margin-top: 15px;
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            color: rgba(255,255,255,0.3);
+            font-size: 0.9rem;
+        }
+
+        footer a { color: var(--gold); text-decoration: none; }
+        footer a:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+
+    <!-- ===== HERO ===== -->
+    <section class="hero">
+        <div class="particles" id="particles"></div>
+        <div class="hero-content">
+            <h1>哪吒</h1>
+            <p class="title">三 太 子 · 莲 花 化 身</p>
+            <p class="subtitle">中国古代神话传说中的少年英雄</p>
+        </div>
+        <div class="scroll-indicator">▼</div>
+    </section>
+
+    <!-- ===== 简介 ===== -->
+    <section class="section" id="intro">
+        <h2 class="section-title">人物简介</h2>
+        <div class="intro-grid">
+            <div class="intro-text">
+                <p>
+                    哪吒（né zhā），中国古代神话传说中的神仙，道教护法神，托塔天王李靖的第三子，
+                    母亲殷夫人怀胎三年零六个月后生下一个肉球，李靖一剑劈开，哪吒从中跳出，
+                    故称<strong>"肉球降生"</strong>。
+                </p>
+                <p>
+                    哪吒形象为手持火尖枪、脚踏风火轮、身披混天绫、颈戴乾坤圈的少年英雄。
+                    他法力高强、嫉恶如仇，曾大闹东海、斩杀龙王三太子敖丙，后又割肉还母、
+                    剔骨还父，最终以莲花化身重生，辅佐姜子牙兴周灭纣。
+                </p>
+                <p>
+                    在民间信仰与文学作品中，哪吒是勇敢、反抗与正义的象征。尤其在
+                    明代小说<strong>《封神演义》</strong>和<strong>《西游记》</strong>中，
+                    哪吒形象深入人心。2019年动画电影《哪吒之魔童降世》更让这一经典形象
+                    焕发新生，票房突破50亿人民币，成为中国影史现象级作品。
+                </p>
+            </div>
+            <div class="intro-visual">
+                <div class="nezha-symbol">🔥</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== 法宝兵器 ===== -->
+    <section class="section">
+        <h2 class="section-title">法宝与兵器</h2>
+        <div class="weapon-list">
+            <div class="weapon-item">
+                <div class="weapon-icon">🔥</div>
+                <h3>火尖枪</h3>
+                <p>哪吒的招牌兵器，枪尖能喷出三昧真火，所向披靡，无坚不摧。</p>
+            </div>
+            <div class="weapon-item">
+                <div class="weapon-icon">☸️</div>
+                <h3>乾坤圈</h3>
+                <p>金色圆环，能大能小，可套取万物，是哪吒降妖除魔的利器。</p>
+            </div>
+            <div class="weapon-item">
+                <div class="weapon-icon">🌀</div>
+                <h3>混天绫</h3>
+                <p>七尺红绫，能自动捆绑敌人，亦可搅动江海，翻腾乾坤。</p>
+            </div>
+            <div class="weapon-item">
+                <div class="weapon-icon">⚡</div>
+                <h3>风火轮</h3>
+                <p>双轮踏于脚下，左轮生风、右轮喷火，可上天入地、日行万里。</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== 能力 ===== -->
+    <section class="section">
+        <h2 class="section-title">神通与能力</h2>
+        <div class="cards">
+            <div class="card">
+                <div class="icon">🧒</div>
+                <h3>三头六臂</h3>
+                <p>哪吒的终极法身，能同时变化出三个头、六条手臂，手持多种兵器同时战斗，战力倍增。</p>
+            </div>
+            <div class="card">
+                <div class="icon">🌸</div>
+                <h3>莲花化身</h3>
+                <p>割肉还母、剔骨还父后，太乙真人以莲花为其重塑肉身，从此无魂无魄、百邪不侵。</p>
+            </div>
+            <div class="card">
+                <div class="icon">💪</div>
+                <h3>力大无穷</h3>
+                <p>天生神力，幼年便能拉动轩辕黄帝的乾坤弓、射出震天箭，凡人无法企及。</p>
+            </div>
+            <div class="card">
+                <div class="icon">🛡️</div>
+                <h3>金刚不坏</h3>
+                <p>莲花化身后获得金刚不坏之身，刀枪不入、水火不侵，寻常法宝难以伤其分毫。</p>
+            </div>
+            <div class="card">
+                <div class="icon">🌊</div>
+                <h3>闹海神威</h3>
+                <p>七岁大闹东海龙宫，打得龙宫天翻地覆，斩杀龙王三太子敖丙，威名远扬。</p>
+            </div>
+            <div class="card">
+                <div class="icon">⚔️</div>
+                <h3>伐纣先锋</h3>
+                <p>作为姜子牙帐下先锋官，在封神大战中立下赫赫战功，最终肉身成圣、位列仙班。</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== 经典故事 ===== -->
+    <section class="section">
+        <h2 class="section-title">经典故事</h2>
+        <div class="timeline">
+            <div class="timeline-item">
+                <h3>🔮 肉球降生</h3>
+                <p>殷夫人怀胎三年零六个月，产下一枚肉球。李靖大惊，一剑劈开，哪吒从中跃出，已是七八岁模样，周身红光，手戴金镯、肚裹红绫，天生异象。</p>
+            </div>
+            <div class="timeline-item">
+                <h3>🌊 大闹东海</h3>
+                <p>七岁的哪吒在东海边用混天绫嬉水，搅得龙宫天翻地覆。龙王派夜叉和三太子敖丙前去查看，哪吒失手打死夜叉并斩杀敖丙、抽其龙筋，由此结下大仇。</p>
+            </div>
+            <div class="timeline-item">
+                <h3>💔 割肉还母，剔骨还父</h3>
+                <p>龙王上天告状，四海龙王水淹陈塘关要李靖偿命。哪吒不愿连累父母百姓，毅然割肉还母、剔骨还父，以死谢罪，年仅七岁。</p>
+            </div>
+            <div class="timeline-item">
+                <h3>🌸 莲花化身</h3>
+                <p>太乙真人以莲花、莲藕为哪吒重塑肉身，令其复活。重生后的哪吒法力更高，且无魂无魄、不受摄魂之术影响，成为真正的战神。</p>
+            </div>
+            <div class="timeline-item">
+                <h3>🏆 封神之战</h3>
+                <p>哪吒下山辅佐姜子牙兴周灭纣，担任先锋大将。在诛仙阵、万仙阵等大战中三头六臂、所向披靡。最终封神台上，哪吒肉身成圣，位列仙班。</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== 名言 ===== -->
+    <section class="section">
+        <div class="quote-block">
+            <p>"我命由我不由天，是魔是仙，我自己说了算！"</p>
+            <p class="author">—— 电影《哪吒之魔童降世》</p>
+        </div>
+    </section>
+
+    <!-- ===== 文化影响 ===== -->
+    <section class="section">
+        <h2 class="section-title">文化影响</h2>
+        <div class="cards">
+            <div class="card">
+                <div class="icon">📖</div>
+                <h3>《封神演义》</h3>
+                <p>明代许仲琳著，哪吒为其中核心人物之一，详细记载了其出生、闹海、重生、伐纣、封神的传奇经历。</p>
+            </div>
+            <div class="card">
+                <div class="icon">🐵</div>
+                <h3>《西游记》</h3>
+                <p>明代吴承恩著，哪吒作为天庭战将登场，曾与孙悟空大战三十回合不分胜负，展现了其威猛形象。</p>
+            </div>
+            <div class="card">
+                <div class="icon">🎬</div>
+                <h3>《哪吒之魔童降世》</h3>
+                <p>2019年上映的国产动画电影，票房超50亿人民币，以"我命由我不由天"引爆全国，让哪吒形象走向世界。</p>
+            </div>
+            <div class="card">
+                <div class="icon">🌍</div>
+                <h3>民间信仰</h3>
+                <p>哪吒信仰遍及华人世界，在台湾、福建、广东等地尤盛。民间尊称"太子爷"，庙宇遍布，香火鼎盛。</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>哪吒文化 · 中华神话的璀璨明珠 | 参考资料：《封神演义》《西游记》《哪吒之魔童降世》</p>
+        <p style="margin-top:8px;">Made with ❤️‍🔥 for Chinese mythology</p>
+    </footer>
+
+    <script>
+        // 火焰粒子效果
+        const particlesContainer = document.getElementById('particles');
+
+        for (let i = 0; i < 40; i++) {
+            const particle = document.createElement('div');
+            particle.classList.add('particle');
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.animationDuration = (Math.random() * 6 + 4) + 's';
+            particle.style.animationDelay = Math.random() * 5 + 's';
+            particle.style.width = (Math.random() * 6 + 3) + 'px';
+            particle.style.height = particle.style.width;
+            particlesContainer.appendChild(particle);
+        }
+
+        // 平滑滚动
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+
+        // 滚动指示器点击
+        document.querySelector('.scroll-indicator').addEventListener('click', () => {
+            document.getElementById('intro').scrollIntoView({ behavior: 'smooth' });
+        });
+
+        // 滚动渐现动画
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.card, .weapon-item, .timeline-item').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(el);
+        });
+    </script>
+
+</body>
+</html>

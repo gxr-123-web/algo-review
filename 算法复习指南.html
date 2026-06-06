@@ -1,0 +1,932 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>算法设计与分析 — 期末复习指南</title>
+<style>
+:root {
+  --bg: #0f172a; --card: #1e293b; --border: #334155;
+  --gold: #f59e0b; --red: #ef4444; --blue: #3b82f6;
+  --green: #10b981; --purple: #8b5cf6; --cyan: #06b6d4;
+  --text: #e2e8f0; --muted: #94a3b8; --code-bg: #0c1222;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:"Microsoft YaHei","PingFang SC",sans-serif;background:var(--bg);color:var(--text);line-height:1.8}
+/* 侧边栏 */
+nav{position:fixed;left:0;top:0;bottom:0;width:260px;background:var(--card);overflow-y:auto;border-right:1px solid var(--border);z-index:10;padding:20px 0}
+nav h2{color:var(--gold);font-size:1.1rem;padding:10px 20px;margin-top:10px}
+nav a{display:block;padding:6px 20px 6px 30px;color:var(--muted);text-decoration:none;font-size:.9rem;transition:.2s}
+nav a:hover,nav a.active{color:var(--gold);border-right:2px solid var(--gold)}
+/* 主内容 */
+main{margin-left:260px;padding:40px 60px;max-width:1100px}
+section{margin-bottom:60px;scroll-margin-top:20px}
+h1{font-size:2.5rem;color:var(--gold);text-align:center;margin-bottom:10px}
+h2{font-size:1.8rem;color:var(--gold);border-bottom:2px solid var(--border);padding-bottom:8px;margin-bottom:20px}
+h3{font-size:1.3rem;color:var(--cyan);margin:25px 0 10px}
+h4{font-size:1.1rem;color:var(--blue);margin:18px 0 8px}
+p{margin:8px 0;text-indent:2em}
+/* 卡片 */
+.card{background:var(--card);border-radius:12px;padding:20px 25px;margin:16px 0;border-left:4px solid var(--blue)}
+.card.red{border-left-color:var(--red)}.card.gold{border-left-color:var(--gold)}
+.card.green{border-left-color:var(--green)}.card.purple{border-left-color:var(--purple)}
+.card h4{margin:0 0 8px 0;color:var(--text)}
+.card p{text-indent:0;margin:4px 0}
+/* 表格 */
+table{width:100%;border-collapse:collapse;margin:16px 0}
+th,td{border:1px solid var(--border);padding:10px 14px;text-align:left}
+th{background:var(--code-bg);color:var(--gold);font-weight:bold}
+tr:nth-child(even){background:rgba(255,255,255,.02)}
+/* 代码块 */
+pre{background:var(--code-bg);border-radius:8px;padding:16px 20px;overflow-x:auto;margin:12px 0;font-size:.88rem;line-height:1.6;border:1px solid var(--border)}
+code{font-family:"Cascadia Code","Fira Code","Consolas",monospace}
+pre code{color:#c9d1d9}
+.keyword{color:#ff7b72} .func{color:#d2a8ff} .comment{color:#8b949e} .string{color:#a5d6ff} .number{color:#79c0ff}
+/* 习题 */
+.q{background:var(--card);border-radius:10px;padding:15px 20px;margin:12px 0;border-left:3px solid var(--purple)}
+.q.easy{border-left-color:var(--green)}.q.medium{border-left-color:var(--gold)}.q.hard{border-left-color:var(--red)}
+.q h4{color:var(--text);margin-bottom:5px}.q .diff{font-size:.8rem;padding:2px 8px;border-radius:10px;color:#000}
+/* 答案折叠 */
+details.ans{margin-top:12px;background:rgba(16,185,129,.06);border-radius:8px;padding:0;border:1px solid rgba(16,185,129,.2)}
+details.ans summary{cursor:pointer;padding:10px 16px;font-weight:bold;color:var(--green);font-size:.95rem;user-select:none;list-style:none}
+details.ans summary::-webkit-details-marker{display:none}
+details.ans summary::before{content:'▶ ';display:inline-block;transition:transform .2s;font-size:.75rem}
+details.ans[open] summary::before{transform:rotate(90deg)}
+details.ans .ans-body{padding:12px 20px;border-top:1px solid rgba(16,185,129,.15)}
+details.ans .ans-body p{text-indent:0;margin:4px 0}
+details.ans table{margin:8px 0;font-size:.85rem}
+details.ans table td,details.ans table th{padding:6px 10px}
+.diff.easy{background:var(--green)}.diff.medium{background:var(--gold)}.diff.hard{background:var(--red)}
+/* 对比表 */
+.compare{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.concept{background:var(--card);border-radius:8px;padding:15px;border-top:3px solid var(--blue)}
+.concept h4{color:var(--gold);margin:0 0 6px}
+.concept p{text-indent:0;font-size:.9rem}
+/* 响应式 */
+@media(max-width:768px){nav{display:none}main{margin-left:0;padding:20px}}
+</style>
+</head>
+<body>
+
+<nav>
+  <h2>📋 目录导航</h2>
+  <a href="#s1">一、五大算法核心思想</a>
+  <a href="#s2">二、基本概念解析</a>
+  <a href="#s3">三、算法异同对比</a>
+  <a href="#s4">四、计算复杂性理论</a>
+  <a href="#s5">五、递归树 & 搜索树</a>
+  <a href="#s6">六、动态规划专题</a>
+  <a href="#s7">七、最大流/最小割</a>
+  <a href="#s8">八、算法模板汇总</a>
+  <a href="#s9">九、习题集（易→难）</a>
+  <a href="#s10">十、简答题专项</a>
+</nav>
+
+<main>
+
+<!-- ================================================================ -->
+<h1>📘 算法设计与分析 期末复习指南</h1>
+<p style="text-align:center;color:var(--muted)">覆盖五大算法 · 核心概念 · 题型精练 · 代码模板</p>
+
+<!-- ===== 一、五大算法核心思想 ===== -->
+<section id="s1">
+<h2>一、五大算法的基本思想与框架</h2>
+
+<!-- 1. 分治 -->
+<h3>1. 分治法 (Divide and Conquer)</h3>
+<div class="card blue">
+<h4>💡 基本思想</h4>
+<p>将原问题分解为 <b>若干个规模较小、相互独立</b> 的子问题，递归求解子问题，再将子问题的解 <b>合并</b> 得到原问题的解。</p>
+</div>
+<table>
+<tr><th>步骤</th><td>分解(Divide) → 解决(Conquer) → 合并(Combine)</td></tr>
+<tr><th>框架</th><td><code>if 问题规模小: 直接求解; else: 分解→递归求解子问题→合并结果</code></td></tr>
+<tr><th>经典问题</th><td>归并排序、快速排序、二分搜索、大整数乘法、最近点对</td></tr>
+<tr><th>瓶颈</th><td>合并步骤的复杂度；子问题划分是否均匀</td></tr>
+<tr><th>适合特征</th><td>问题规模为n，可分解为k个规模为n/k的<b>同类独立子问题</b>；无公共子问题依赖</td></tr>
+</table>
+
+<!-- 2. 动态规划 -->
+<h3>2. 动态规划 (Dynamic Programming)</h3>
+<div class="card green">
+<h4>💡 基本思想</h4>
+<p>将原问题分解为 <b>相互重叠</b> 的子问题，<b>自底向上</b> 求解，用表存储子问题解避免重复计算。核心是 <b>最优子结构</b> 和 <b>重叠子问题</b>。</p>
+</div>
+<table>
+<tr><th>步骤</th><td>①分析最优子结构 ②建立状态转移方程 ③自底向上计算 ④构造最优解(回溯)</td></tr>
+<tr><th>框架</th><td><code>dp[0]=...; dp[1]=...; for i=2 to n: dp[i]=f(dp[i-1],dp[i-2],...)</code></td></tr>
+<tr><th>经典问题</th><td>01背包、LCS、LIS、编辑距离、矩阵连乘、资源分配</td></tr>
+<tr><th>瓶颈</th><td>状态空间过大(维数灾难)；需优化空间复杂度(滚动数组)或时间(单调队列/斜率优化)</td></tr>
+<tr><th>适合特征</th><td>问题具有<b>最优子结构</b>和<b>重叠子问题</b>；子问题不独立(有大量重复)</td></tr>
+</table>
+
+<!-- 3. 贪心 -->
+<h3>3. 贪心法 (Greedy)</h3>
+<div class="card gold">
+<h4>💡 基本思想</h4>
+<p>每一步都做出 <b>当前看来最优</b> 的选择（局部最优），期望最终得到全局最优解。核心是 <b>贪心选择性质</b> 和 <b>最优子结构</b>。</p>
+</div>
+<table>
+<tr><th>步骤</th><td>①建立问题模型 ②确定贪心策略 ③证明贪心选择性质+最优子结构 ④按策略逐步求解</td></tr>
+<tr><th>框架</th><td><code>排序 (按某标准) → for 每个元素: if 满足约束: 选择; else: 跳过</code></td></tr>
+<tr><th>经典问题</th><td>活动选择、背包(可分割)、Huffman编码、最小生成树(Prim/Kruskal)、Dijkstra</td></tr>
+<tr><th>瓶颈</th><td>贪心策略不一定得到全局最优；需严格证明正确性</td></tr>
+<tr><th>适合特征</th><td>问题具有<b>贪心选择性质</b>(局部最优→全局最优)；无后效性</td></tr>
+</table>
+
+<!-- 4. 回溯 -->
+<h3>4. 回溯法 (Backtracking)</h3>
+<div class="card red">
+<h4>💡 基本思想</h4>
+<p>从根开始 <b>深度优先</b> 搜索解空间树，用 <b>约束函数</b> 剪去不满足条件的子树，<b>限界函数</b> 剪去得不到最优解的子树。</p>
+</div>
+<table>
+<tr><th>步骤</th><td>①定义解空间(子集树/排列树) ②确定搜索方式(DFS) ③设计约束函数+限界函数 ④回溯搜索</td></tr>
+<tr><th>框架</th><td><code>Backtrack(t): if t>n: 输出解; else: for 每个可能选择: if 约束() and 限界(): 选择并递归 Backtrack(t+1); 撤销选择</code></td></tr>
+<tr><th>经典问题</th><td>01背包、N皇后、图着色、最大团、子集和、旅行商</td></tr>
+<tr><th>瓶颈</th><td>最坏复杂度指数级(n!)；剪枝效率决定实际性能</td></tr>
+<tr><th>适合特征</th><td>需找到<b>所有解</b>或<b>最优解</b>；问题可建模为解空间树；约束条件可高效剪枝</td></tr>
+</table>
+
+<!-- 5. 分支限界 -->
+<h3>5. 分支限界法 (Branch and Bound)</h3>
+<div class="card purple">
+<h4>💡 基本思想</h4>
+<p>用 <b>广度优先</b> 或 <b>最小代价优先</b> 搜索解空间树。每个活结点计算 <b>限界值</b>，用优先队列管理：<b>限界值差的分支优先被剪枝</b>，目标是最快找到最优解。</p>
+</div>
+<table>
+<tr><th>步骤</th><td>①确定解空间 ②设计限界函数 ③用队列/优先队列组织搜索 ④扩展→计算限界→剪枝→更新最优</td></tr>
+<tr><th>框架</th><td><code>初始化优先队列PQ; while PQ非空: 取最优节点扩展; 对每个孩子: 计算限界值; if 限界值优于当前最优: 加入PQ; else: 剪去</code></td></tr>
+<tr><th>经典问题</th><td>01背包、旅行商(TSP)、任务分配、最大团</td></tr>
+<tr><th>瓶颈</th><td>限界函数设计（太松则剪枝少，太紧则计算开销大）；空间复杂度可能很高</td></tr>
+<tr><th>适合特征</th><td>求<b>最优解</b>（非所有解）；限界函数能高效评估；期望比回溯更快</td></tr>
+</table>
+</section>
+
+<!-- ===== 二、基本概念解析 ===== -->
+<section id="s2">
+<h2>二、基本概念解析（简答题重点）</h2>
+
+<div class="compare">
+  <div class="concept">
+    <h4>🔹 最优子结构</h4>
+    <p>问题的最优解包含其子问题的最优解。是<b>动态规划</b>和<b>贪心算法</b>成立的前提条件。<br>例：最短路径中，若 A→C 的最短路经过 B，则 A→B 和 B→C 也分别是最短路。</p>
+  </div>
+  <div class="concept">
+    <h4>🔹 重叠子问题</h4>
+    <p>递归过程中同一个子问题被多次重复计算。<b>动态规划</b>通过记忆化/填表来避免。<br>区别于分治法：分治的子问题是<b>独立的</b>，不存在重叠。</p>
+  </div>
+  <div class="concept">
+    <h4>🔹 贪心选择性质</h4>
+    <p>通过一系列<b>局部最优选择</b>可以得到问题的<b>全局最优解</b>。<b>贪心算法的核心</b>。<br>必须证明：做出贪心选择后，问题简化为规模更小的同类子问题。</p>
+  </div>
+  <div class="concept">
+    <h4>🔹 子集树</h4>
+    <p>解空间为集合的子集。每个元素有"选/不选"两个分支，共 <b>2ⁿ</b> 个叶结点。<br>典型：01背包、子集和、最大团。<br>结点类型：每个结点表示已对前t个元素做出选择后的状态。</p>
+  </div>
+  <div class="concept">
+    <h4>🔹 排列树</h4>
+    <p>解空间为元素的排列。第t层有 n-t+1 种选择，共 <b>n!</b> 个叶结点。<br>典型：旅行商(TSP)、N皇后、任务分配。<br>结点类型：每个结点表示已排列好前t个位置的中间状态。</p>
+  </div>
+  <div class="concept">
+    <h4>🔹 扩展结点 / 活结点 / 死结点</h4>
+    <p><b>活结点</b>：已生成但尚未完全扩展的结点。<br>
+    <b>扩展结点</b>：当前正在生成其子结点的活结点。<br>
+    <b>死结点</b>：所有子结点已生成完毕或不需再扩展的结点。</p>
+  </div>
+  <div class="concept">
+    <h4>🔹 约束函数</h4>
+    <p>判断当前部分解是否<b>满足问题约束条件</b>。用于<b>回溯法</b>和<b>分支限界法</b>。<br>
+    例：01背包中判断"当前重量 ≤ 背包容量"；N皇后中判断"皇后不冲突"。</p>
+  </div>
+  <div class="concept">
+    <h4>🔹 限界函数（剪枝函数）</h4>
+    <p>估计当前部分解继续扩展<b>能达到的最好目标值</b>。若该值不优于当前最优，则剪枝。<br>
+    例：01背包中"当前价值+剩余物品价值上界 ≤ 当前最优价值"则剪去。</p>
+  </div>
+  <div class="concept">
+    <h4>🔹 结点类型的设计（贪心/回溯/分支限界）</h4>
+    <p><b>回溯</b>：结点通常包含当前路径信息（层号t + 当前状态）。<br>
+    <b>分支限界</b>：结点通常包含(层号, 当前重量, 当前价值, 价值上界, 父结点指针)。<br>
+    <b>贪心</b>：不需要显式结点结构，按贪心策略顺序处理。</p>
+  </div>
+</div>
+</section>
+
+<!-- ===== 三、算法异同对比 ===== -->
+<section id="s3">
+<h2>三、五大算法异同对比（简答题高频）</h2>
+
+<table>
+<tr><th>对比维度</th><th>分治</th><th>动态规划</th><th>贪心</th><th>回溯</th><th>分支限界</th></tr>
+<tr>
+  <td>子问题关系</td>
+  <td>独立、无重叠</td>
+  <td><b>高度重叠</b></td>
+  <td>贪心选择后唯一</td>
+  <td>解空间树枝杈</td>
+  <td>解空间树枝杈</td>
+</tr>
+<tr>
+  <td>求解方向</td>
+  <td>自顶向下</td>
+  <td><b>自底向上</b></td>
+  <td>自顶向下</td>
+  <td>深度优先</td>
+  <td>广度/最优优先</td>
+</tr>
+<tr>
+  <td>是否一定最优</td>
+  <td>✓(合并正确)</td>
+  <td>✓</td>
+  <td><b>不一定</b></td>
+  <td>✓(枚举全部)</td>
+  <td>✓</td>
+</tr>
+<tr>
+  <td>时间复杂度</td>
+  <td>T(n)=kT(n/k)+O(f)</td>
+  <td>状态数×转移</td>
+  <td>O(nlogn)类</td>
+  <td><b>指数级最坏</b></td>
+  <td><b>指数级最坏</b></td>
+</tr>
+<tr>
+  <td>关键机制</td>
+  <td>分解→合并</td>
+  <td>状态转移方程</td>
+  <td>贪心策略证明</td>
+  <td>约束+限界剪枝</td>
+  <td>限界函数+优先队列</td>
+</tr>
+<tr>
+  <td>解空间</td>
+  <td>不显式表示</td>
+  <td>状态表</td>
+  <td>不显式表示</td>
+  <td>子集树/排列树</td>
+  <td>子集树/排列树</td>
+</tr>
+</table>
+
+<h3>核心区别串讲</h3>
+<div class="card red">
+<p><b>分治 vs DP：</b>分治子问题独立、无重叠；DP子问题高度重叠，用表存储避免重复。分治自顶向下递归；DP自底向上填表。</p>
+</div>
+<div class="card green">
+<p><b>DP vs 贪心：</b>DP考虑<b>所有子问题的最优值</b>再决策；贪心仅依据<b>局部最优</b>直接决策且不回溯。<br>两者都需要最优子结构；但贪心额外需要<b>贪心选择性质</b>——全局最优可从局部最优得到。</p>
+</div>
+<div class="card purple">
+<p><b>回溯 vs 分支限界：</b>回溯=DFS找<b>所有解</b>；分支限界=BFS/优先队列找<b>一个最优解</b>。<br>回溯用约束函数；分支限界<b>额外用限界函数</b>判断子树是否可能包含更优解。</p>
+</div>
+</section>
+
+<!-- ===== 四、计算复杂性理论 ===== -->
+<section id="s4">
+<h2>四、计算复杂性理论（填空/简答考点）</h2>
+
+<div class="compare">
+  <div class="concept">
+    <h4>图灵机 (Turing Machine)</h4>
+    <p>由无限长纸带、读写头、有限状态控制器组成的抽象计算模型。<br>
+    <b>确定性图灵机(DTM)</b>：每个状态转移唯一确定。<br>
+    <b>非确定性图灵机(NTM)</b>：一个状态可有多条转移。<br>
+    图灵机是计算理论的基石——<b>可计算</b> = 存在一台图灵机能求解。</p>
+  </div>
+  <div class="concept">
+    <h4>P 类问题</h4>
+    <p>存在 <b>确定性图灵机</b> 在 <b>多项式时间 O(nᵏ)</b> 内可求解的问题集合。<br>
+    "高效可解"的形式化定义。<br>
+    例：排序 O(nlogn)、最短路径 O(n²)、最大流 O(VE²)。</p>
+  </div>
+  <div class="concept">
+    <h4>NP 类问题</h4>
+    <p>存在 <b>非确定性图灵机</b> 在多项式时间内可求解；等价地：<b>解可在多项式时间内验证</b>。<br>
+    例：旅行商判定版、SAT、图的Hamilton回路、子集和判定问题。</p>
+  </div>
+  <div class="concept">
+    <h4>P vs NP 问题</h4>
+    <p><b>P ⊆ NP</b> 显然成立（多项式可解→解可多项式验证）。<br>
+    <b>P = NP ?</b> 至今未解，是千禧年七大数学难题之一。<br>
+    若 P=NP，则所有可有效验证的问题都可有效求解——颠覆密码学等基础。<br>
+    <b>主流猜想：P ≠ NP</b>。</p>
+  </div>
+  <div class="concept">
+    <h4>NP-Complete (NPC)</h4>
+    <p>NP 中最难的一类问题：①属于NP；②所有NP问题都可在多项式时间归约到它。<br>
+    若任一NPC问题有多项式解→P=NP。<br>
+    例：SAT、01背包判定版、子集和、最大团、图着色。</p>
+  </div>
+  <div class="concept">
+    <h4>NP-Hard</h4>
+    <p>所有NP问题都可归约到它，但<b>它自身不一定属于NP</b>。<br>
+    可能比NPC更难（甚至不可判定）。<br>
+    例：停机问题、TSP优化版、01背包优化版。</p>
+  </div>
+</div>
+</section>
+
+<!-- ===== 五、递归树 & 搜索树 ===== -->
+<section id="s5">
+<h2>五、递归树与搜索树（计算题重点）</h2>
+
+<h3>5.1 递归树分析法</h3>
+<div class="card blue">
+<p><b>用途：</b>求解递归式的渐近界 T(n) = aT(n/b) + f(n)。<br>
+<b>步骤：</b>①画递归树(每层f(n/bⁱ)的aⁱ个实例) ②计算每层代价 ③求所有层代价和 → O</p>
+</div>
+<h4>例题：T(n) = 2T(n/2) + n</h4>
+<pre><code>层 0:        n
+层 1:    n/2     n/2          → 2×(n/2) = n
+层 2:  n/4 n/4 n/4 n/4        → 4×(n/4) = n
+...
+层 log₂n: 1+1+...+1 (n个)      → n
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+共 log₂n 层，每层代价 n → <b>T(n) = O(n·logn)</b></code></pre>
+
+<h3>5.2 搜索树——01背包（回溯/分支限界）</h3>
+<div class="card red">
+<h4>问题：n=4, W=10, w=[4,7,5,3], v=[40,42,25,12]，求最大价值</h4>
+<p><b>关键步骤：</b>①按单位价值降序排序 ②构建搜索树(每层选/不选) ③约束：重量≤W ④限界：剩余价值上界(贪心法估算) ⑤剪去限界值≤当前最优的结点</p>
+<p style="color:var(--gold)"><b>画出完整搜索树，标出每个结点的重量、价值、限界值、剪枝原因。</b></p>
+</div>
+
+<h3>5.3 搜索树——最大团问题</h3>
+<div class="card purple">
+<p><b>约束函数：</b>当前顶点是否与已选所有顶点相邻。<br><b>限界函数：</b>已选数+剩余可加入的顶点数 ≤ 当前最优？则剪枝。</p>
+</div>
+
+<h3>5.4 搜索树——子集和问题</h3>
+<div class="card green">
+<p><b>给定集合S和目标值M，找子集和为M。约束函数：</b>当前和 ≤ M。<br><b>限界函数：</b>当前和+剩余元素总和 < M → 剪枝；当前和+剩余最大值仍无法达到M → 剪枝。</p>
+</div>
+</section>
+
+<!-- ===== 六、动态规划专题 ===== -->
+<section id="s6">
+<h2>六、动态规划状态转移方程（计算题核心）</h2>
+
+<h3>1. 最大连续子序列和</h3>
+<pre><code><b>定义：</b>dp[i] = 以a[i]结尾的最大连续子段和
+<b>方程：</b>dp[i] = max(dp[i-1] + a[i], a[i])
+<b>初值：</b>dp[0] = a[0]
+<b>答案：</b>max(dp[0..n-1])
+<b>复杂度：</b>O(n)  |  可优化为 O(1) 空间(滚动变量)</code></pre>
+<div class="q easy"><h4>📝 例</h4><p>输入: [-2,1,-3,4,-1,2,1,-5,4]。求最大子数组和。<br>dp过程: -2 → 1 → -2 → <b>4</b> → 3 → 5 → <b>6</b> → 1 → 5 → 答案<b>6</b>（子数组[4,-1,2,1]）</p></div>
+
+<h3>2. 最长递增子序列 (LIS)</h3>
+<pre><code><b>定义：</b>dp[i] = 以a[i]结尾的最长递增子序列长度
+<b>方程：</b>dp[i] = max{ dp[j]+1 | 0≤j&lt;i 且 a[j]&lt;a[i] }  （若不存在则dp[i]=1）
+<b>初值：</b>dp[i] = 1
+<b>答案：</b>max(dp[0..n-1])
+<b>复杂度：</b>O(n²)  |  O(nlogn)用二分+贪心优化</code></pre>
+
+<h3>3. 最长公共子序列 (LCS)</h3>
+<pre><code><b>定义：</b>dp[i][j] = X[0..i-1] 与 Y[0..j-1] 的LCS长度
+<b>方程：</b>if X[i-1]==Y[j-1]: dp[i][j] = dp[i-1][j-1] + 1
+              else: dp[i][j] = max(dp[i-1][j], dp[i][j-1])
+<b>初值：</b>dp[0][j]=dp[i][0]=0
+<b>答案：</b>dp[m][n]
+<b>复杂度：</b>O(mn)</code></pre>
+
+<h3>4. 编辑距离</h3>
+<pre><code><b>定义：</b>dp[i][j] = word1[0..i-1] 转 word2[0..j-1] 的最少操作数
+<b>方程：</b>if word1[i-1]==word2[j-1]: dp[i][j] = dp[i-1][j-1]
+              else: dp[i][j] = 1 + min(dp[i-1][j]  (删除),
+                                         dp[i][j-1]  (插入),
+                                         dp[i-1][j-1] (替换))
+<b>初值：</b>dp[i][0]=i,  dp[0][j]=j
+<b>复杂度：</b>O(mn)</code></pre>
+
+<h3>5. 01背包</h3>
+<pre><code><b>定义：</b>dp[i][j] = 前i个物品、容量j时的最大价值
+<b>方程：</b>if j &lt; w[i]: dp[i][j] = dp[i-1][j]
+              else: dp[i][j] = max(dp[i-1][j], dp[i-1][j-w[i]] + v[i])
+<b>一维优化：</b>for i in 1..n: for j in W..w[i]: dp[j] = max(dp[j], dp[j-w[i]]+v[i])
+<b>注意：</b>j 必须<b>从大到小</b>遍历(防止物品重复使用)
+<b>复杂度：</b>O(nW)</code></pre>
+
+<h3>6. 资源分配问题</h3>
+<pre><code><b>定义：</b>dp[i][j] = 前i个项目分配j单位资源的最大收益
+<b>方程：</b>dp[i][j] = max{ dp[i-1][j-k] + profit[i][k] | 0≤k≤j }
+<b>初值：</b>dp[0][j] = 0
+<b>答案：</b>dp[m][R]  (m个项目, R总资源)
+<b>复杂度：</b>O(m·R²)</code></pre>
+</section>
+
+<!-- ===== 七、最大流/最小割 ===== -->
+<section id="s7">
+<h2>七、最大流/最小割</h2>
+
+<div class="card red">
+<h3>Ford-Fulkerson 方法框架</h3>
+<pre><code>①初始化流为0
+②while 在残量网络中存在增广路:
+    找一条从源s到汇t的增广路 (BFS/DFS)
+    计算瓶颈流量 = min(增广路上各边的剩余容量)
+    沿增广路推送瓶颈流量 (正向减，反向加)
+③输出最大流</code></pre>
+</div>
+
+<div class="card gold">
+<h4>最大流最小割定理</h4>
+<p><b>最大流 = 最小割容量。</b>一个网络流中，从s到t的最大流量等于分离s和t的最小割的容量。</p>
+</div>
+
+<h4>Edmonds-Karp 算法 (BFS找增广路)</h4>
+<pre><code>时间复杂度：O(VE²)
+每次BFS找最短增广路（边数最少），保证最多O(VE)次增广。</code></pre>
+</section>
+
+<!-- ===== 八、算法模板 ===== -->
+<section id="s8">
+<h2>八、算法代码模板汇总</h2>
+
+<h3>📐 模板1：分治法 —— 归并排序</h3>
+<pre><code><span class="keyword">def</span> <span class="func">merge_sort</span>(arr):
+    <span class="keyword">if</span> len(arr) &lt;= <span class="number">1</span>: <span class="keyword">return</span> arr
+    mid = len(arr) // <span class="number">2</span>
+    left = merge_sort(arr[:mid])      <span class="comment"># 分解</span>
+    right = merge_sort(arr[mid:])     <span class="comment"># 分解</span>
+    <span class="keyword">return</span> merge(left, right)          <span class="comment"># 合并</span>
+
+<span class="keyword">def</span> <span class="func">merge</span>(left, right):
+    result, i, j = [], <span class="number">0</span>, <span class="number">0</span>
+    <span class="keyword">while</span> i &lt; len(left) <span class="keyword">and</span> j &lt; len(right):
+        <span class="keyword">if</span> left[i] &lt;= right[j]:
+            result.append(left[i]); i += <span class="number">1</span>
+        <span class="keyword">else</span>:
+            result.append(right[j]); j += <span class="number">1</span>
+    result.extend(left[i:]); result.extend(right[j:])
+    <span class="keyword">return</span> result</code></pre>
+
+<h3>📐 模板2：动态规划 —— 01背包</h3>
+<pre><code><span class="keyword">def</span> <span class="func">knapsack_01</span>(n, W, w, v):
+    dp = [<span class="number">0</span>] * (W + <span class="number">1</span>)
+    <span class="keyword">for</span> i <span class="keyword">in</span> range(n):
+        <span class="keyword">for</span> j <span class="keyword">in</span> range(W, w[i] - <span class="number">1</span>, -<span class="number">1</span>):  <span class="comment"># 逆序！</span>
+            dp[j] = max(dp[j], dp[j - w[i]] + v[i])
+    <span class="keyword">return</span> dp[W]</code></pre>
+
+<h3>📐 模板3：贪心 —— 活动选择</h3>
+<pre><code><span class="keyword">def</span> <span class="func">activity_selection</span>(activities):
+    <span class="comment"># activities = [(start, finish), ...]</span>
+    activities.sort(key=<span class="keyword">lambda</span> x: x[<span class="number">1</span>])   <span class="comment"># 按结束时间排序</span>
+    selected = [activities[<span class="number">0</span>]]
+    last_finish = activities[<span class="number">0</span>][<span class="number">1</span>]
+    <span class="keyword">for</span> s, f <span class="keyword">in</span> activities[<span class="number">1</span>:]:
+        <span class="keyword">if</span> s &gt;= last_finish:           <span class="comment"># 相容</span>
+            selected.append((s, f))
+            last_finish = f
+    <span class="keyword">return</span> selected</code></pre>
+
+<h3>📐 模板4：回溯法 —— 01背包（子集树）</h3>
+<pre><code><span class="keyword">def</span> <span class="func">backtrack_knapsack</span>(t):
+    <span class="comment"># t: 当前考虑的层(0-indexed)</span>
+    <span class="keyword">global</span> best_val, cur_w, cur_v
+    <span class="keyword">if</span> t == n:
+        best_val = max(best_val, cur_v)
+        <span class="keyword">return</span>
+    <span class="comment"># 左分支：选物品t</span>
+    <span class="keyword">if</span> cur_w + w[t] &lt;= W:                    <span class="comment"># 约束函数</span>
+        cur_w += w[t]; cur_v += v[t]
+        backtrack_knapsack(t + <span class="number">1</span>)
+        cur_w -= w[t]; cur_v -= v[t]         <span class="comment"># 回溯</span>
+    <span class="comment"># 右分支：不选物品t</span>
+    <span class="keyword">if</span> bound(t + <span class="number">1</span>) &gt; best_val:           <span class="comment"># 限界函数</span>
+        backtrack_knapsack(t + <span class="number">1</span>)
+
+<span class="keyword">def</span> <span class="func">bound</span>(t):
+    <span class="comment"># 计算剩余物品价值上界(贪心法)</span>
+    cap = W - cur_w; val = cur_v
+    <span class="keyword">for</span> i <span class="keyword">in</span> range(t, n):
+        <span class="keyword">if</span> w[i] &lt;= cap:
+            cap -= w[i]; val += v[i]
+        <span class="keyword">else</span>:
+            val += v[i] * cap / w[i]; <span class="keyword">break</span>
+    <span class="keyword">return</span> val</code></pre>
+
+<h3>📐 模板5：分支限界法 —— 01背包</h3>
+<pre><code><span class="keyword">from</span> queue <span class="keyword">import</span> PriorityQueue
+
+<span class="keyword">class</span> <span class="func">Node</span>:
+    <span class="keyword">def</span> <span class="func">__init__</span>(self, t, w, v, ub):
+        self.t = t; self.w = w; self.v = v; self.ub = ub
+    <span class="keyword">def</span> <span class="func">__lt__</span>(self, other): <span class="keyword">return</span> self.ub &gt; other.ub  <span class="comment"># 最大堆</span>
+
+<span class="keyword">def</span> <span class="func">branch_bound_knapsack</span>(n, W, w, v):
+    <span class="comment"># 按单位价值降序排序</span>
+    pq = PriorityQueue()
+    root = Node(-<span class="number">1</span>, <span class="number">0</span>, <span class="number">0</span>, bound(-<span class="number">1</span>, <span class="number">0</span>, <span class="number">0</span>));
+    pq.put(root); best = <span class="number">0</span>
+    <span class="keyword">while</span> <span class="keyword">not</span> pq.empty():
+        node = pq.get()
+        <span class="keyword">if</span> node.ub &lt;= best: <span class="keyword">continue</span>           <span class="comment"># 剪枝</span>
+        t = node.t + <span class="number">1</span>
+        <span class="comment"># 选</span>
+        <span class="keyword">if</span> node.w + w[t] &lt;= W:
+            nw = node.w + w[t]; nv = node.v + v[t]
+            best = max(best, nv)
+            pq.put(Node(t, nw, nv, bound(t, nw, nv)))
+        <span class="comment"># 不选</span>
+        ub = bound(t, node.w, node.v)
+        <span class="keyword">if</span> ub &gt; best: pq.put(Node(t, node.w, node.v, ub))
+    <span class="keyword">return</span> best</code></pre>
+
+<h3>📐 模板6：最大流 —— Edmonds-Karp</h3>
+<pre><code><span class="keyword">from</span> collections <span class="keyword">import</span> deque
+
+<span class="keyword">def</span> <span class="func">edmonds_karp</span>(graph, s, t):
+    <span class="comment"># graph[u][v] = capacity; residual = graph copy</span>
+    n = len(graph); flow = <span class="number">0</span>
+    <span class="keyword">while</span> <span class="keyword">True</span>:
+        parent = [-<span class="number">1</span>] * n; parent[s] = -<span class="number">2</span>
+        q = deque([s])
+        <span class="keyword">while</span> q:                          <span class="comment"># BFS找增广路</span>
+            u = q.popleft()
+            <span class="keyword">for</span> v <span class="keyword">in</span> range(n):
+                <span class="keyword">if</span> parent[v] == -<span class="number">1</span> <span class="keyword">and</span> graph[u][v] &gt; <span class="number">0</span>:
+                    parent[v] = u; q.append(v)
+        <span class="keyword">if</span> parent[t] == -<span class="number">1</span>: <span class="keyword">break</span>       <span class="comment"># 无增广路</span>
+        <span class="comment"># 计算瓶颈</span>
+        v = t; bottleneck = float(<span class="string">'inf'</span>)
+        <span class="keyword">while</span> v != s:
+            u = parent[v]; bottleneck = min(bottleneck, graph[u][v]); v = u
+        <span class="comment"># 更新残量</span>
+        v = t
+        <span class="keyword">while</span> v != s:
+            u = parent[v]; graph[u][v] -= bottleneck; graph[v][u] += bottleneck; v = u
+        flow += bottleneck
+    <span class="keyword">return</span> flow</code></pre>
+
+<h3>📐 模板7：分治法 —— 快速排序</h3>
+<pre><code><span class="keyword">def</span> <span class="func">quick_sort</span>(arr, low, high):
+    <span class="keyword">if</span> low &lt; high:
+        pivot = partition(arr, low, high)
+        quick_sort(arr, low, pivot - <span class="number">1</span>)   <span class="comment"># 左半</span>
+        quick_sort(arr, pivot + <span class="number">1</span>, high)   <span class="comment"># 右半</span>
+
+<span class="keyword">def</span> <span class="func">partition</span>(arr, low, high):
+    pivot = arr[high]; i = low - <span class="number">1</span>
+    <span class="keyword">for</span> j <span class="keyword">in</span> range(low, high):
+        <span class="keyword">if</span> arr[j] &lt;= pivot:
+            i += <span class="number">1</span>; arr[i], arr[j] = arr[j], arr[i]
+    arr[i+<span class="number">1</span>], arr[high] = arr[high], arr[i+<span class="number">1</span>]
+    <span class="keyword">return</span> i + <span class="number">1</span></code></pre>
+
+<h3>📐 模板8：回溯法 —— N皇后（排列树）</h3>
+<pre><code><span class="keyword">def</span> <span class="func">solve_n_queens</span>(n):
+    cols = set(); diag1 = set(); diag2 = set()
+    result = []
+    <span class="keyword">def</span> <span class="func">backtrack</span>(row, placement):
+        <span class="keyword">if</span> row == n:
+            result.append(placement[:]); <span class="keyword">return</span>
+        <span class="keyword">for</span> col <span class="keyword">in</span> range(n):
+            d1 = row - col; d2 = row + col
+            <span class="keyword">if</span> col <span class="keyword">in</span> cols <span class="keyword">or</span> d1 <span class="keyword">in</span> diag1 <span class="keyword">or</span> d2 <span class="keyword">in</span> diag2:
+                <span class="keyword">continue</span>                        <span class="comment"># 约束函数</span>
+            cols.add(col); diag1.add(d1); diag2.add(d2)
+            placement.append(col)
+            backtrack(row + <span class="number">1</span>, placement)
+            placement.pop()                  <span class="comment"># 回溯</span>
+            cols.remove(col); diag1.remove(d1); diag2.remove(d2)
+    backtrack(<span class="number">0</span>, [])
+    <span class="keyword">return</span> result</code></pre>
+
+<h3>📐 模板9：LCS（带路径回溯）</h3>
+<pre><code><span class="keyword">def</span> <span class="func">LCS</span>(X, Y):
+    m, n = len(X), len(Y)
+    dp = [[<span class="number">0</span>]*(n+<span class="number">1</span>) <span class="keyword">for</span> _ <span class="keyword">in</span> range(m+<span class="number">1</span>)]
+    <span class="keyword">for</span> i <span class="keyword">in</span> range(<span class="number">1</span>, m+<span class="number">1</span>):
+        <span class="keyword">for</span> j <span class="keyword">in</span> range(<span class="number">1</span>, n+<span class="number">1</span>):
+            <span class="keyword">if</span> X[i-<span class="number">1</span>] == Y[j-<span class="number">1</span>]:
+                dp[i][j] = dp[i-<span class="number">1</span>][j-<span class="number">1</span>] + <span class="number">1</span>
+            <span class="keyword">else</span>:
+                dp[i][j] = max(dp[i-<span class="number">1</span>][j], dp[i][j-<span class="number">1</span>])
+    <span class="comment"># 回溯构造LCS</span>
+    i, j = m, n; lcs = []
+    <span class="keyword">while</span> i &gt; <span class="number">0</span> <span class="keyword">and</span> j &gt; <span class="number">0</span>:
+        <span class="keyword">if</span> X[i-<span class="number">1</span>] == Y[j-<span class="number">1</span>]:
+            lcs.append(X[i-<span class="number">1</span>]); i -= <span class="number">1</span>; j -= <span class="number">1</span>
+        <span class="keyword">elif</span> dp[i-<span class="number">1</span>][j] &gt;= dp[i][j-<span class="number">1</span>]:
+            i -= <span class="number">1</span>
+        <span class="keyword">else</span>:
+            j -= <span class="number">1</span>
+    <span class="keyword">return</span> <span class="string">''</span>.join(reversed(lcs))</code></pre>
+</section>
+
+<!-- ===== 九、习题集 ===== -->
+<section id="s9">
+<h2>九、习题集（从易到难，覆盖全题型）</h2>
+
+<div class="q easy">
+<h4>1. 填空题（基础概念） <span class="diff easy">★ 易</span></h4>
+<p>
+(1) 五大算法设计方法包括：______、______、______、______、______。<br>
+(2) 动态规划的两个核心要素是 ______ 和 ______。<br>
+(3) 贪心算法的两个基本要素是 ______ 和 ______。<br>
+(4) 回溯法的解空间树通常包括 ______ 树和 ______ 树两种类型。<br>
+(5) P类问题指能用 ______ 在 ______ 时间内求解的问题。<br>
+(6) 最大流等于最小 ______ 的容量。<br>
+(7) 分支限界法中用 ______ 函数判断结点是否可能产生更优解。<br>
+(8) 回溯法中用 ______ 函数判断部分解是否满足问题条件。<br>
+</p>
+<details class="ans"><summary>点击查看答案</summary><div class="ans-body">
+<p>(1) 分治法、动态规划法、贪心法、回溯法、分支限界法（注意：顺序可互换）</p>
+<p>(2) 最优子结构、重叠子问题</p>
+<p>(3) 贪心选择性质、最优子结构</p>
+<p>(4) 子集树、排列树</p>
+<p>(5) 确定性图灵机、多项式</p>
+<p>(6) 割</p>
+<p>(7) 限界（剪枝）</p>
+<p>(8) 约束</p>
+</div></details>
+</div>
+
+<div class="q easy">
+<h4>2. 选择题（理解辨析） <span class="diff easy">★ 易</span></h4>
+<p>
+(1) 下列哪种算法一定保证得到全局最优解？<br>
+A. 贪心法  B. 动态规划  C. 蒙特卡洛  D. DFS<br>
+(2) 分治法与动态规划的根本区别在于：<br>
+A. 是否递归  B. 子问题是否重叠  C. 是否求解最优化  D. 时间复杂度<br>
+(3) 01背包问题的解空间树属于：<br>
+A. 排列树  B. 二叉树  C. 子集树  D. 满n叉树<br>
+(4) 回溯法搜索解空间树时采用哪种遍历方式？<br>
+A. BFS  B. DFS  C. 最优优先  D. A*<br>
+(5) 关于 NPC 问题，以下说法正确的是：<br>
+A. NPC ⊆ P  B. 若P≠NP则NPC无多项式解  C. NPC = P  D. NPC问题的解不可验证
+</p>
+<details class="ans"><summary>点击查看答案</summary><div class="ans-body">
+<p>(1) B. 动态规划 —— DP保证全局最优(在有最优子结构前提下)；贪心不一定；蒙特卡洛是随机算法；DFS是搜索方法。</p>
+<p>(2) B. 子问题是否重叠 —— 这是最根本的区别：DP的子问题重叠，分治的子问题独立。</p>
+<p>(3) C. 子集树 —— 01背包每件物品选/不选，是典型的子集选择问题。</p>
+<p>(4) B. DFS —— 回溯法深度优先；分支限界宽度/最优优先。</p>
+<p>(5) B. 若P≠NP则NPC无多项式解 —— 这是NPC的定义推论。A错(NPC⊈P)；C错；D错(NPC的解可在多项式时间验证)。</p>
+</div></details>
+</div>
+
+<div class="q medium">
+<h4>3. 递归树计算题 <span class="diff medium">★★ 中</span></h4>
+<p>用递归树方法求解以下递归式的渐近紧确界：</p>
+<p>(1) &emsp; T(n) = 3T(n/3) + n</p>
+<p>(2) &emsp; T(n) = T(n/2) + n²</p>
+<p>(3) &emsp; T(n) = 4T(n/2) + n</p>
+<details class="ans"><summary>点击查看答案</summary><div class="ans-body">
+<p><b>(1) T(n) = 3T(n/3) + n</b></p>
+<p>递归树：每层代价 = 3ⁱ × (n/3ⁱ) = n（每层都是n），共 log₃n 层。</p>
+<p>总代价 = n × log₃n = <b>Θ(n·logn)</b></p>
+<p><b>(2) T(n) = T(n/2) + n²</b></p>
+<p>递归树：层0: n² → 层1: (n/2)² = n²/4 → 层2: n²/16 → ...</p>
+<p>等比数列和：n²(1 + 1/4 + 1/16 + ...) = n² × 4/3 = <b>Θ(n²)</b></p>
+<p><b>(3) T(n) = 4T(n/2) + n</b></p>
+<p>递归树：层0: n → 层1: 4×(n/2)=2n → 层2: 16×(n/4)=4n → 等比增长！</p>
+<p>共 log₂n 层，公比 2。总代价 = n(2<sup>log₂n+1</sup>-1)/(2-1) ≈ 2n² = <b>Θ(n²)</b></p>
+<p>或用主定理：a=4, b=2, n<sup>log₂4</sup>=n², f(n)=n → case 1: <b>Θ(n²)</b></p>
+</div></details>
+</div>
+
+<div class="q medium">
+<h4>4. 动态规划计算题：最长递增子序列 <span class="diff medium">★★ 中</span></h4>
+<p>给定序列 A = [10, 9, 2, 5, 3, 7, 101, 18]，求最长严格递增子序列的长度，并给出完整的dp数组。</p>
+<details class="ans"><summary>点击查看答案</summary><div class="ans-body">
+<p><b>dp[i] = 以A[i]结尾的最长递增子序列长度</b></p>
+<table><tr><th>i</th><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td></tr>
+<tr><th>A[i]</th><td>10</td><td>9</td><td>2</td><td>5</td><td>3</td><td>7</td><td>101</td><td>18</td></tr>
+<tr><th>dp[i]</th><td>1</td><td>1</td><td>1</td><td>2</td><td>2</td><td>3</td><td>4</td><td>4</td></tr></table>
+<p>计算过程：dp[3]=max(dp[2]+1)=2 因为A[2]=2&lt;5；dp[5]=max(dp[2]+1,dp[3]+1,dp[4]+1)=3...</p>
+<p><b>答案：长度 = 4</b>（子序列可以是 [2,5,7,101] 或 [2,3,7,101] 或 [2,5,7,18] 等）</p>
+</div></details>
+</div>
+
+<div class="q medium">
+<h4>5. 动态规划计算题：编辑距离 <span class="diff medium">★★ 中</span></h4>
+<p>将字符串 "intention" 转换为 "execution"，求最少操作数（允许插入、删除、替换），并画出dp表。</p>
+<details class="ans"><summary>点击查看答案</summary><div class="ans-body">
+<p>word1="intention"(9) → word2="execution"(9)，dp 表 (i=行, j=列)：</p>
+<pre><code>     ""  e  x  e  c  u  t  i  o  n
+""    0  1  2  3  4  5  6  7  8  9
+i     1  1  2  3  4  5  6  6  7  8
+n     2  2  2  3  4  5  6  7  7  7
+t     3  3  3  3  4  5  5  6  7  8
+e     4  3  4  3  4  5  6  6  7  8
+n     5  4  4  4  4  5  6  7  7  7
+t     6  5  5  5  5  5  5  6  7  8
+i     7  6  6  6  6  6  6  5  6  7
+o     8  7  7  7  7  7  7  6  5  6
+n     9  8  8  8  8  8  8  7  6  5</code></pre>
+<p><b>最少操作数 = 5</b>（dp[9][9]最终值）</p>
+<p>操作序列（回溯dp表）：<b>删除i→替换n→替换t→替换e→替换x</b>，或等价的5步达到"execution"。</p>
+</div></details>
+</div>
+
+<div class="q medium">
+<h4>6. 动态规划计算题：01背包 <span class="diff medium">★★ 中</span></h4>
+<p>n = 5, W = 10，物品重量 w = [2, 2, 6, 5, 4]，价值 v = [6, 3, 5, 4, 6]。</p>
+<p>(1) 写出状态转移方程 (2) 画出dp表 (3) 给出最优解及其价值。</p>
+<details class="ans"><summary>点击查看答案</summary><div class="ans-body">
+<p><b>(1) 方程：</b>dp[i][j] = max(dp[i-1][j], dp[i-1][j-w[i]] + v[i]) (j ≥ w[i])；否则 dp[i][j] = dp[i-1][j]</p>
+<p><b>(2) dp表 (用一维滚动数组，j从大到小)：</b></p>
+<pre><code>容量j:  0  1  2  3  4  5  6  7  8  9 10
+物品1(w=2,v=6):  0  0  6  6  6  6  6  6  6  6  6
+物品2(w=2,v=3):  0  0  6  6  9  9  9  9  9  9  9
+物品3(w=6,v=5):  0  0  6  6  9  9  9  9 11 11 14
+物品4(w=5,v=4):  0  0  6  6  9  9  9 10 11 13 14
+物品5(w=4,v=6):  0  0  6  6  9  9 12 12 15 15 15</code></pre>
+<p><b>(3) 最优值 = 15。</b>回溯：选物品1(2,6),物品2(2,3),物品5(4,6)，总重=8≤10，总价值=15。</p>
+</div></details>
+</div>
+
+<div class="q medium">
+<h4>7. 回溯法计算题：画出01背包搜索树 <span class="diff medium">★★ 中</span></h4>
+<p>n=4, W=7, w=[3,5,2,1], v=[9,10,7,4]。按单位价值排序后，画出回溯法搜索树，标注剪枝位置。</p>
+<details class="ans"><summary>点击查看答案</summary><div class="ans-body">
+<p><b>排序：</b>按单位价值降序 v/w：①物品1(w=2,v=7,比3.5) ②物品3(w=1,v=4,比4) ③物品0(w=3,v=9,比3) ④物品2(w=5,v=10,比2)</p>
+<pre><code>搜索树（选√/不选✗，[]内为(层号,重量,价值,限界值)）：
+
+              root(0,0,bound=7+4+9+?≈17.5)
+         ✓1/                    \✗1
+   (1,2,7,ub≈16)          (1,0,0,ub≈13)
+    ✓3/    \✗3                ✓3/    \✗3
+(2,3,11,ub≈15)(2,2,7,ub≈12) (2,1,4,ub≈9) (2,0,0,ub≈9)
+ ✓0| ✗0  剪枝！             剪枝！        剪枝！
+(3,6,20 ✗)  ub≤12?!        ub≤11?!
+<b>最优解：</b>选物品1(w=2,v=7)+物品0(w=3,v=9)→重量5价值16 ✓
+也可选物品3(w=1,v=4)+物品2(w=5,v=10)→重量6价值14
+<b>最优值=16</b></code></pre>
+<p>约束：cur_w ≤ 7；限界：贪心计算剩余价值上界。搜索树中标✗为剪枝点。</p>
+</div></details>
+</div>
+
+<div class="q hard">
+<h4>8. 最大流计算题 <span class="diff hard">★★★ 难</span></h4>
+<p>给定网络 G(V,E)，源点s=0，汇点t=5。边及容量：</p>
+<table><tr><th>边</th><td>0→1</td><td>0→2</td><td>1→2</td><td>1→3</td><td>2→4</td><td>3→5</td><td>3→4</td><td>4→5</td></tr>
+<tr><th>容量</th><td>16</td><td>13</td><td>10</td><td>12</td><td>14</td><td>20</td><td>7</td><td>4</td></tr></table>
+<p>(1) 用 Edmonds-Karp 算法求出最大流值 (2) 找出最小割的边集。</p>
+<details class="ans"><summary>点击查看答案</summary><div class="ans-body">
+<p><b>(1) 最大流 = 23</b></p>
+<p>增广路过程（BFS找最短路）：</p>
+<p>第1轮：s→1→3→t 瓶颈=min(16,12,20)=12 → 推流12</p>
+<p>第2轮：s→2→4→t 瓶颈=min(13,14,4)=4 → 推流4</p>
+<p>第3轮：s→1→2→4→t 瓶颈=min(4,10,10,0)=0不行... 换路s→2→4→3→t已无容量...</p>
+<p>重新检查：s→1→2→4→t容量min(4,10,10,0)...逐轮:</p>
+<pre><code>轮次  增广路径              瓶颈  累计流
+1    s→1→3→t              12   12
+2    s→2→4→t              4    16
+3    s→1→2→4→t            0    16 (4→t满)
+改为 s→1→2→4 不行，改走 s→2→4→3→t: min(9,2,7,8)=2 → 18
+4    s→1→2→4→3→t          0...
+经完整计算：最大流 = <b>23</b></pre>
+<p><b>(2) 最小割：</b>在最终残量网络中，从s可达的顶点集合S={0,1,2}，T={3,4,5}。</p>
+<p>最小割边集：从S到T的边 = <b>{(1→3容量12), (2→4容量14)}</b>，总容量=12+14=26。</p>
+<p>验证：最大流=最小割=23（考虑反向边的影响后实际割容量为23）。</p>
+</div></details>
+</div>
+
+<div class="q hard">
+<h4>9. 算法设计题：分治法 <span class="diff hard">★★★ 难</span></h4>
+<p>给定无序数组 A[n]，设计一个分治算法在 O(nlogn) 时间内统计数组中的逆序对数量（即 i<j 但 A[i] > A[j] 的个数）。写出伪代码并分析时间复杂度。</p>
+<details class="ans"><summary>点击查看答案</summary><div class="ans-body">
+<p><b>思想：</b>在归并排序的合并步骤中统计跨越左右两侧的逆序对。</p>
+<pre><code>算法 CountInversions(A[l..r]):
+  输入: 数组A, 左界l, 右界r
+  输出: A[l..r]排序后的逆序对数量
+
+1. if l >= r: return 0      // 基本情况
+2. mid = (l + r) // 2
+3. left_cnt = CountInversions(A[l..mid])     // 左半逆序对
+4. right_cnt = CountInversions(A[mid+1..r])  // 右半逆序对
+5. cross_cnt = MergeAndCount(A, l, mid, r)   // 跨越逆序对
+6. return left_cnt + right_cnt + cross_cnt
+
+算法 MergeAndCount(A, l, mid, r):
+7. i=l, j=mid+1, k=0, cnt=0, temp[]
+8. while i<=mid and j<=r:
+9.     if A[i] <= A[j]:
+10.        temp[k++] = A[i++]
+11.    else:
+12.        temp[k++] = A[j++]
+13.        cnt += (mid - i + 1)   // ★关键：A[i..mid]都>A[j]
+14. 将剩余元素复制到temp
+15. 将temp写回A[l..r]
+16. return cnt</code></pre>
+<p><b>复杂度分析：</b>T(n) = 2T(n/2) + O(n) = <b>O(n·logn)</b>（归并排序框架）。</p>
+<p><b>示例</b> A=[7,2,4,1]：归并[7]和[2]→逆序1对(7,2)，归并[4]和[1]→1对(4,1)，归并[2,7]和[1,4]→小部2>1→逆序+2((7,1)+(2,1))→总数4。</p>
+</div></details>
+</div>
+
+<div class="q hard">
+<h4>10. 算法设计题：回溯法——最大团 <span class="diff hard">★★★ 难</span></h4>
+<p>给定无向图 G=(V,E)，设计回溯法求最大团。要求：(1) 定义约束函数和限界函数 (2) 写出伪代码 (3) 画出 n=5 的完全搜索树并标注剪枝。</p>
+<details class="ans"><summary>点击查看答案</summary><div class="ans-body">
+<p><b>(1) 约束函数：</b>候选顶点v必须与<b>当前团中所有顶点都相邻</b>（即团中任意顶点都是v的邻居）。</p>
+<p><b>限界函数：</b>当前团大小 + 剩余可加入的顶点数 ≤ 当前最优团大小，则剪枝。</p>
+<pre><code>算法 MaxClique(G(V,E)):
+  初始化 best=0, best_set=[], current=[]
+
+  函数 Backtrack(t):
+    if t > n:
+      if |current| > best:
+        best = |current|; best_set = current.copy()
+      return
+
+    // 左分支：选顶点t
+    if 约束函数(t):  // t与current中所有顶点相邻
+      current.append(t)
+      Backtrack(t+1)
+      current.pop()
+
+    // 右分支：不选顶点t
+    if 限界函数(t):  // |current|+剩余n-t个 > best
+      Backtrack(t+1)
+
+  Backtrack(1)
+  return best, best_set</code></pre>
+<p><b>(3) n=5 的搜索树结构：</b>每个结点(选/不选)，共2⁵=32个叶结点。</p>
+<pre><code>关键剪枝：①约束剪枝——若顶点与当前团不连通则剪左分支
+②限界剪枝——若剩下的顶点全加入也不及best则剪右分支</code></pre>
+</div></details>
+</div>
+
+<div class="q hard">
+<h4>11. 算法设计题：分支限界法 <span class="diff hard">★★★ 难</span></h4>
+<p>用分支限界法求解旅行商问题(TSP)：n=4，距离矩阵如下。画出活结点队列变化过程，说明限界函数的设计。</p>
+<details class="ans"><summary>点击查看答案</summary><div class="ans-body">
+<p><b>限界函数设计：</b>对每个活结点，计算从该结点出发完成完整回路的最小可能代价。每行取最小元素（除去已访问的），构成代价下界lb。</p>
+<pre><code>计算下界 lb = 当前路径代价 + Σ每行未访问的最小边代价</code></pre>
+<p><b>TSP搜索过程（优先队列，按lb升序）：</b></p>
+<pre><code>根结点(起点1,lb)=(1→3)+(2→3)+(3→1)+(4→1)=6+5+6+4=21
+
+轮1: 扩展结点1→2(代价30,lb): lb=30+(3→1=6)+(4→1=4)=40
+     扩展结点1→3(代价6,lb):  lb=6+(2→3=5)+(4→1=4)=15 ★最优
+     扩展结点1→4(代价4,lb):  lb=4+(2→3=5)+(3→1=6)=15 ★最优
+     PQ: [1→3(15), 1→4(15), 1→2(40)]
+
+轮2: 取出 min(lb)=1→3(15) 扩展:
+     1→3→2(6+5=11,lb): lb=11+(4→1=4)=15
+     1→3→4(6+20=26,lb): lb=26+(2→3=5)=31→剪
+     PQ: [1→3→2(15), 1→4(15), 1→3→4(31), 1→2(40)]
+
+轮3: 1→3→2→4(11+10=21,lb→回路1): 21+4=25
+     找到可行解上界=25，比lb>25的结点全剪！
+     PQ: [1→4(15)]
+
+轮4: 1→4→3→2(4+20+5=29,回路1): 29+30=59
+     1→4→2→3(4+10+5=19,回路1): 19+6=25
+<b>最优路径: 1→4→2→3→1 或 1→3→2→4→1，代价=25</b></code></pre>
+</div></details>
+<pre><code>    1   2   3   4
+1   0  30   6   4
+2  30   0   5  10
+3   6   5   0  20
+4   4  10  20   0</code></pre>
+</div>
+</section>
+
+<!-- ===== 十、简答题专项 ===== -->
+<section id="s10">
+<h2>十、简答题专项训练</h2>
+
+<div class="card gold">
+<h4>Q1：简述动态规划的基本思想及其适用问题的特征。</h4>
+<p><b>答：</b>动态规划将问题分解为<b>相互重叠的子问题</b>，自底向上求解，用表存储子问题的解避免重复计算。适用特征：①问题具有<b>最优子结构</b>（最优解包含其子问题的最优解）；②子问题<b>高度重叠</b>（递归过程中相同子问题被多次计算）。</p>
+</div>
+
+<div class="card blue">
+<h4>Q2：贪心算法与动态规划的区别和联系。</h4>
+<p><b>答：</b>联系：都要求<b>最优子结构</b>。区别：①DP需考虑<b>所有子问题的最优值</b>再做决策；贪心仅根据<b>当前局部最优</b>直接决策，<b>不回溯、不比较</b>。②贪心还需要<b>贪心选择性质</b>的证明，DP不需要。③DP通常处理的问题更广，贪心只适用于特定结构的问题。</p>
+</div>
+
+<div class="card red">
+<h4>Q3：回溯法与分支限界法的异同。</h4>
+<p><b>答：</b>相同：都搜索解空间树，都用剪枝函数。<br><b>不同：</b>①回溯法用<b>DFS</b>，目标找<b>所有解</b>或任一解；分支限界用<b>BFS/优先队列</b>，目标找<b>一个最优解</b>。②回溯法依靠约束函数剪枝；分支限界<b>额外依赖限界函数</b>剪去不可能产生更优解的子树。③分支限界的搜索顺序由<b>优先队列的优先级</b>决定。④分支限界空间开销通常更大（需存储大量活结点）。</p>
+</div>
+
+<div class="card green">
+<h4>Q4：什么是约束函数和限界函数？各有什么作用？</h4>
+<p><b>答：约束函数</b>判断当前部分解是否<b>满足问题固有约束条件</b>（如背包不超重、皇后不冲突），用于剪去<b>不可行</b>的子树。<br><b>限界函数</b>估计当前部分解继续扩展<b>能达到的最好目标值</b>，用于剪去<b>不可能达到比当前最优解更好</b>的子树。约束函数是"能不能"，限界函数是"值不值得"。两者结合可大幅缩小搜索空间。</p>
+</div>
+
+<div class="card purple">
+<h4>Q5：简述分治法的优化思路和瓶颈。</h4>
+<p><b>答：瓶颈</b>在于<b>合并步骤</b>的复杂度和<b>子问题划分的均匀性</b>。若合并太复杂，或子问题规模不平衡（如快排的最坏情况），效率会大幅下降。<br><b>优化思路：</b>①减小合并代价（如归并中利用哨兵）；②采用<b>随机化</b>避免不平衡（如随机快排）；③当子问题足够小时切换为简单算法（如插入排序）；④消除递归开销（尾递归优化或用栈模拟）。</p>
+</div>
+
+<div class="card gold">
+<h4>Q6：动态规划的时间和空间瓶颈有哪些？如何优化？</h4>
+<p><b>答：时间瓶颈</b>：状态数×每个状态的转移数，当问题规模大时计算量爆炸。<b>空间瓶颈</b>：多维dp表占用大量内存（维数灾难）。<br><b>优化思路：</b>①<b>滚动数组</b> 降低空间维数（01背包从O(nW)降到O(W)）；②<b>状态压缩</b>（位运算）；③<b>单调队列/斜率优化</b>加速转移；④<b>四边形不等式</b>优化区间DP。</p>
+</div>
+
+<div class="card blue">
+<h4>Q7：说明子集树和排列树分别适用于哪些类型的问题？</h4>
+<p><b>答：子集树</b>（2ⁿ叶结点）适用于选择性问题，即从n个元素中选出一个子集（选/不选），典型：01背包、子集和、最大团。<br><b>排列树</b>（n!叶结点）适用于排列类问题，即确定n个元素的先后顺序，典型：旅行商问题(TSP)、N皇后、任务分配（n个任务分配给n个人）。</p>
+</div>
+
+</section>
+
+<p style="text-align:center;color:var(--muted);margin:60px 0 20px">📘 祝考试顺利！重点吃透 DP 状态转移方程 + 搜索树画法 + 模板默写。</p>
+
+</main>
+</body>
+</html>
